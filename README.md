@@ -4,8 +4,9 @@ This is a group of scripts that can be used with the [rsyslog omprog output
 module][omprog] (where it pipes matching syslog messages as stdin to a
 program). The scripts are (currently all) written in Perl.
 
-The currently implemented scripts:
+The currently implemented components:
 
+ * rsyslog-statsd.conf: Not a script, just config for forwarding to statsd
  * omprog-graphite-nsd: send stats nsd prints in the syslog to graphite
  * omprog-graphite-unbound: send stats unbound prints in the syslog to graphite
  * omprog-sqlite: send messages to sqlite, with database normalization
@@ -13,6 +14,20 @@ The currently implemented scripts:
 There is also helper utilities:
 
  * rsyslog-db-viewer: helper script to query the log database from omprog-sqlite
+
+## rsyslog-statsd.conf
+
+This config is just a template that transforms log messages to
+metrics in statsd syntax and "forwards" it to a configured statsd
+server. Teaching rsyslog to forward to a new protocol using only
+config is an impressive design.
+
+The primary metric reported is:
+
+    syslog.src.${app-name}.level.${syslogseverity-text}.count
+
+See `rsyslog-statsd.conf`. No deps. No moving parts. (StatsD and
+graphite not included.)
 
 ## omprog-graphite-...
 
